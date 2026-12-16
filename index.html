@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Avinash Dudani — Data Analytics &amp; Insights Manager</title>
   <meta name="description" content="Avinash Dudani — Data Analytics &amp; Insights Manager working in Microsoft Fabric and Power BI, with retail and finance depth. Leads 3 analysts serving 200+ users across 75+ dashboards and apps. 6× Microsoft Certified." />
+  <link rel="canonical" href="https://avixd.github.io/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://avixd.github.io/" />
+  <meta property="og:title" content="Avinash Dudani, Manager, Data Analytics &amp; Insights" />
+  <meta property="og:description" content="Analytics manager who still builds. Power BI and Microsoft Fabric work across retail and finance, with the findings and limits of each project." />
+  <meta property="og:image" content="https://avixd.github.io/assets/social-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Avinash Dudani, Manager, Data Analytics and Insights, beside a Power BI executive summary page" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0a0a0f" id="themeColorMeta" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,7 +85,7 @@
         <div class="hero-avatar">
           <img src="assets/profile.png" alt="Avinash Dudani" />
         </div>
-        <p class="hero-welcome">Welcome to Avinash's Website</p>
+        <p class="hero-id"><span class="hero-name">Avinash Dudani</span><span class="hero-role">Manager, Data Analytics &amp; Insights</span></p>
       </div>
       <a class="hero-badge" href="#contact">
         <span class="badge-dot"></span>
@@ -124,15 +136,13 @@
       <div class="projects-grid">
 
         <div class="project-card" data-tags="powerbi engineering">
-          <div class="project-top">
-            <div class="project-icon" style="--c:#2D9CDB">💼</div>
-            <div class="project-tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Finance</span>
-            </div>
-          </div>
+          <img class="project-shot" src="assets/projects/cfo-performance-pack.webp" alt="Executive Summary page: headline finding, six KPI tiles and variance bridges" width="1120" height="630" decoding="async" />
           <h3 class="project-title">CFO Performance Pack</h3>
+          <div class="project-tags">
+            <span class="tag">Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Finance</span>
+          </div>
           <p class="project-desc">A board is about to hear “we beat budget”. This 13-page Power BI pack tests it: consolidation with intercompany eliminations, cash flow, rolling forecast and drillthrough to ledger rows. Finding: revenue ran 22% over budget, but EBITDA only 7%, because costs absorbed most of the gain. Built as code, with model checks on every push.</p>
           <p class="project-limit"><strong>Limits:</strong> fictional company (Microsoft’s AdventureWorksDW sample) with synthetic budgets.</p>
           <div class="project-date">Dec 2026</div>
@@ -146,15 +156,13 @@
         </div>
 
         <div class="project-card" data-tags="engineering powerbi python">
-          <div class="project-top">
-            <div class="project-icon" style="--c:#27AE60">🏗️</div>
-            <div class="project-tags">
-              <span class="tag">dbt</span>
-              <span class="tag">DuckDB</span>
-              <span class="tag">Power BI</span>
-            </div>
-          </div>
+          <img class="project-shot" src="assets/projects/retail-analytics-platform.webp" alt="Pipeline diagram: source, bronze, staging, silver, gold and semantic model, with rejected rows sent to quarantine" width="1120" height="630" loading="lazy" decoding="async" />
           <h3 class="project-title">Retail Analytics Platform</h3>
+          <div class="project-tags">
+            <span class="tag">dbt</span>
+            <span class="tag">DuckDB</span>
+            <span class="tag">Power BI</span>
+          </div>
           <p class="project-desc">What counts as a sale? A tested bronze–silver–gold pipeline over 1.07M real retail transactions, feeding a star schema and Power BI semantic model. Nothing is deleted: 40,317 excluded rows are quarantined with a reason. Finding: the duplicate-row decision alone moves revenue by about £497K.</p>
           <p class="project-limit"><strong>Limits:</strong> runs on DuckDB and is mapped to Microsoft Fabric, not deployed on it. The model is complete; report pages are not.</p>
           <div class="project-date">Sep 2026</div>
@@ -164,15 +172,13 @@
         </div>
 
         <div class="project-card" data-tags="engineering apps python">
-          <div class="project-top">
-            <div class="project-icon" style="--c:#7c5cfc">📦</div>
-            <div class="project-tags">
-              <span class="tag">React</span>
-              <span class="tag">Forecasting</span>
-              <span class="tag">Postgres</span>
-            </div>
-          </div>
+          <img class="project-shot" src="assets/projects/retail-inventory-control-tower.webp" alt="Demand Forecast view: forecast error against baseline and an eight-week forecast chart" width="1120" height="630" loading="lazy" decoding="async" />
           <h3 class="project-title">Retail Inventory Control Tower</h3>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">Forecasting</span>
+            <span class="tag">Postgres</span>
+          </div>
           <p class="project-desc">What will run out, and how much cash is tied up in stock? A 16-view planning app anchored on GMROI, with reorder points, a service-level simulator and a working-capital view. Forecast error was 41.4% against 52.7% for a seasonal baseline. Passes automated WCAG 2.1 A/AA checks.</p>
           <p class="project-limit"><strong>Limits:</strong> simulated data. The public app serves exported snapshots; its Postgres and FastAPI backend is in a private repo and is not deployed. Forecast models were chosen on the same back-test.</p>
           <div class="project-date">Nov 2026</div>
@@ -184,15 +190,13 @@
         </div>
 
         <div class="project-card" data-tags="leadership apps">
-          <div class="project-top">
-            <div class="project-icon" style="--c:#EB5757">🧭</div>
-            <div class="project-tags">
-              <span class="tag">Leadership</span>
-              <span class="tag">Governance</span>
-              <span class="tag">React</span>
-            </div>
-          </div>
+          <img class="project-shot" src="assets/projects/bi-operating-model.webp" alt="Pipeline Overview in the companion app: requests by delivery stage" width="1120" height="630" loading="lazy" decoding="async" />
           <h3 class="project-title">BI Operating Model</h3>
+          <div class="project-tags">
+            <span class="tag">Leadership</span>
+            <span class="tag">Governance</span>
+            <span class="tag">React</span>
+          </div>
           <p class="project-desc">How should an internal BI team decide what to build, and prove it was worth it? A playbook covering single-door intake, weighted prioritisation, five delivery stages, tiered SLAs, revocable certification and adoption metrics. A companion app shows how the service could look to stakeholders.</p>
           <p class="project-limit"><strong>Limits:</strong> generalised from experience, with no employer data. The app uses made-up data and has no backend.</p>
           <div class="project-date">Sep 2026</div>
@@ -204,15 +208,13 @@
         </div>
 
         <div class="project-card" data-tags="powerbi">
-          <div class="project-top">
-            <div class="project-icon" style="--c:#F2C94C">📊</div>
-            <div class="project-tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Pareto</span>
-            </div>
-          </div>
+          <img class="project-shot" src="assets/projects/order-customer-analysis.webp" alt="Sales Analysis page: KPIs against prior year and revenue over time" width="1120" height="630" loading="lazy" decoding="async" />
           <h3 class="project-title">Order &amp; Customer Analysis</h3>
+          <div class="project-tags">
+            <span class="tag">Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Pareto</span>
+          </div>
           <p class="project-desc">Which products and regions drive sales, and where are they slipping? Year-to-date against prior-year KPIs, fiscal drill-down, new-customer analysis and a dynamic Pareto on the AdventureWorks sample. Finding: three bike subcategories bring in about 95% of revenue.</p>
           <p class="project-limit"><strong>Limits:</strong> sample data. The original 2022 report included a forecast page; the rebuilt version does not.</p>
           <div class="project-date">Feb 2022 · rebuilt Apr 2025</div>
@@ -224,15 +226,13 @@
         </div>
 
         <div class="project-card" data-tags="powerbi">
-          <div class="project-top">
-            <div class="project-icon" style="--c:#BB6BD9">📐</div>
-            <div class="project-tags">
-              <span class="tag">DAX</span>
-              <span class="tag">Calculation Groups</span>
-              <span class="tag">Power BI</span>
-            </div>
-          </div>
+          <img class="project-shot" src="assets/projects/dynamic-fiscal-ytd.webp" alt="Matrix of fiscal year-to-date values, prior year and variance, with a metric slicer" width="1120" height="630" loading="lazy" decoding="async" />
           <h3 class="project-title">Dynamic Fiscal YTD Metrics</h3>
+          <div class="project-tags">
+            <span class="tag">DAX</span>
+            <span class="tag">Calculation Groups</span>
+            <span class="tag">Power BI</span>
+          </div>
           <p class="project-desc">How do you avoid writing a separate YTD measure for every metric? One calculation group returns this year’s fiscal YTD, last year’s and the variance, while a field parameter lets users pick the metric from a slicer.</p>
           <p class="project-limit"><strong>Limits:</strong> a technique tutorial on Microsoft’s Contoso sample, not a full solution.</p>
           <div class="project-date">Technique write-up</div>
@@ -247,7 +247,7 @@
       <!-- Channels -->
       <div class="channel-row">
         <a class="channel-card" href="https://youtube.com/@Empower_Data" target="_blank" rel="noopener">
-          <div class="channel-icon">🔴</div>
+          <div class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.05 0 12 0 12s0 3.95.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.95 24 12 24 12s0-3.95-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg></div>
           <div>
             <div class="channel-name">YouTube</div>
             <div class="channel-desc">Watch @Empower_Data</div>
@@ -255,7 +255,7 @@
           <span class="channel-arrow">→</span>
         </a>
         <a class="channel-card" href="https://github.com/avixd" target="_blank" rel="noopener">
-          <div class="channel-icon">⚫</div>
+          <div class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.94.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.52-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.18-1.49 3.14-1.18 3.14-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></div>
           <div>
             <div class="channel-name">GitHub</div>
             <div class="channel-desc">See my code</div>
@@ -398,32 +398,15 @@
           </div>
         </div>
         <div class="extra-card">
-          <div class="skills-title">Core Competencies</div>
-          <div class="competency-chips">
-            <span class="comp-chip">Retail Strategy</span>
-            <span class="comp-chip">Forecasting</span>
-            <span class="comp-chip">P&amp;L Management</span>
-            <span class="comp-chip">Change Management</span>
-            <span class="comp-chip">Data Governance</span>
-            <span class="comp-chip">Ingestion</span>
-            <span class="comp-chip">Orchestration</span>
-            <span class="comp-chip">Quality Assurance</span>
-            <span class="comp-chip">Dimensional Modelling</span>
-            <span class="comp-chip">Visualization</span>
-          </div>
-        </div>
-        <div class="extra-card">
           <div class="skills-title">Education</div>
           <div class="edu-list">
             <div class="edu-item">
-              <span class="edu-icon">🎓</span>
               <div>
                 <div class="edu-degree">M.Eng, Industrial Engineering</div>
                 <div class="edu-school">Concordia University · Montreal, Canada</div>
               </div>
             </div>
             <div class="edu-item">
-              <span class="edu-icon">🎓</span>
               <div>
                 <div class="edu-degree">B.Eng, Mechanical Engineering</div>
                 <div class="edu-school">Vellore Institute of Technology · India</div>
