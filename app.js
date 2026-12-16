@@ -66,7 +66,7 @@ document.querySelectorAll('.mobile-link').forEach(link => {
 });
 
 
-/* ── Intersection Observer: fade-up + skill bars ── */
+/* ── Intersection Observer: fade-up ── */
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
@@ -77,24 +77,11 @@ const io = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 
-/* Skill bars observer */
-const skillIO = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.querySelectorAll('.skill-fill').forEach(fill => fill.classList.add('animated'));
-    skillIO.unobserve(entry.target);
-  });
-}, { threshold: 0.3 });
-
-/* Skill bars live in the .about-extras band, not .skills-panel. */
-const skillsHost = document.querySelector('.about-extras');
-if (skillsHost) skillIO.observe(skillsHost);
-
 /* ── Add fade-up to sections ── */
 const animTargets = [
   '.hero-badge', '.hero-title', '.hero-sub', '.hero-actions',
   '.about-text', '.skills-panel', '.extra-card',
-  '.project-card', '.cert-card', '.service-card', '.channel-card', '.contact-form',
+  '.project-card', '.cert-card', '.channel-card', '.contact-form',
 ];
 animTargets.forEach(sel => {
   document.querySelectorAll(sel).forEach((el, i) => {
@@ -140,46 +127,32 @@ filterBtns.forEach(btn => {
   });
 });
 
-/* ── Contact form — FormSubmit.co (delivers real email, no signup) ── */
-const form = document.getElementById('contactForm');
-const formNote = document.getElementById('formNote');
+/* ── Contact ──
+   The address is stored encoded and only put together when a visitor sends the form or
+   asks to see it. That stops simple scrapers; it is not a secret. */
+const address = () => [...atob('bW9jLmxpYW1nQDQyaHNhbml2YWluYWR1ZA==')].reverse().join('');
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = form.querySelector('button[type="submit"]');
-  btn.textContent = 'Sending…';
-  btn.disabled = true;
-  formNote.textContent = '';
-
-  try {
-    const data = new FormData(form);
-    // Tell FormSubmit to skip its own thank-you page redirect
-    data.append('_captcha', 'false');
-    data.append('_subject', data.get('subject') || 'New message from portfolio');
-    data.append('_template', 'table');
-
-    const res = await fetch(form.action, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: data,
-    });
-
-    if (res.ok) {
-      formNote.textContent = '✓ Message sent! I\'ll get back to you shortly.';
-      formNote.style.color = 'var(--accent2)';
-      form.reset();
-    } else {
-      formNote.textContent = '✗ Something went wrong — please email me directly at contact-form';
-      formNote.style.color = 'var(--danger)';
-    }
-  } catch {
-    formNote.textContent = '✗ Network error — please try again or email contact-form';
-    formNote.style.color = 'var(--danger)';
-  }
-
-  btn.textContent = 'Send message';
-  btn.disabled = false;
+const contactForm = document.getElementById('contactForm');
+contactForm?.addEventListener('submit', () => {
+  contactForm.action = `https://formsubmit.co/${address()}`;
 });
+
+const showEmail = document.getElementById('showEmail');
+showEmail?.addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = `mailto:${address()}`;
+  link.textContent = address();
+  document.getElementById('emailOut').replaceChildren(link);
+  showEmail.hidden = true;
+  link.focus();
+});
+
+/* FormSubmit shows its captcha, then returns the visitor here with ?sent=1. */
+if (new URLSearchParams(location.search).has('sent')) {
+  document.getElementById('formNote').textContent = '✓ Message sent. I\'ll get back to you shortly.';
+  history.replaceState(null, '', location.pathname);
+  document.getElementById('contact').scrollIntoView();
+}
 
 /* ── Active nav link on scroll ── */
 const sections = document.querySelectorAll('section[id]');
